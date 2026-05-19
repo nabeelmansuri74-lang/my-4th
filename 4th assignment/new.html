@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Portfolio Grid</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:#dcdcdc;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:40px;
+    }
+
+    /* MAIN CONTAINER */
+
+    .dashboard{
+
+      width:1200px;
+      background:#050505;
+
+      padding:18px;
+
+      border-radius:35px;
+
+      display:grid;
+
+      grid-template-columns:
+      1.3fr
+      0.6fr
+      0.6fr
+      1fr;
+
+      grid-template-rows:
+      220px
+      220px
+      210px;
+
+      gap:14px;
+
+      position:relative;
+
+      box-shadow:
+      0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    /* COMMON CARD */
+
+    .card{
+      background:#0d0d0d;
+      border:2px solid #1e1e1e;
+
+      border-radius:22px;
+
+      overflow:hidden;
+
+      position:relative;
+
+      color:white;
+    }
+
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* INTRO CARD */
+
+    .intro{
+      padding:28px;
+    }
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:26px;
+    }
+
+    .profile img{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+    }
+
+    .profile h4{
+      font-size:14px;
+    }
+
+    .profile p{
+      font-size:11px;
+      color:#8a8a8a;
+    }
+
+    .intro h1{
+      font-size:34px;
+      line-height:1.2;
+      margin-bottom:22px;
+      width:90%;
+    }
+
+    .intro-text{
+      color:#7e7e7e;
+      line-height:1.7;
+      font-size:14px;
+      width:85%;
+    }
+
+    /* PHONE CARD */
+
+    .phone{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#141414;
+    }
+
+    .phone img{
+      width:70%;
+      height:85%;
+      border-radius:18px;
+      object-fit:cover;
+    }
+
+    /* TABLET CARD */
+
+    .tablet{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#141414;
+    }
+
+    .tablet img{
+      width:80%;
+      height:88%;
+      border-radius:18px;
+      object-fit:cover;
+    }
+
+    /* SOCIAL CARD */
+
+    .social{
+      padding:18px;
+    }
+
+    .icons{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+
+    .icon{
+      height:62px;
+      border-radius:16px;
+      background:#151515;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-size:22px;
+      border:1px solid #242424;
+    }
+
+    .resource-box{
+      margin-top:18px;
+      height:170px;
+      border-radius:20px;
+      background:#121212;
+      padding:22px;
+
+      position:relative;
+    }
+
+    .resource-box small{
+      color:#7a7a7a;
+    }
+
+    .resource-box h3{
+      margin-top:20px;
+      font-size:22px;
+      line-height:1.3;
+      width:80%;
+    }
+
+    .arrow{
+      position:absolute;
+      right:18px;
+      bottom:18px;
+
+      width:38px;
+      height:38px;
+      border-radius:50%;
+
+      background:#1f1f1f;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* PERSON CARD */
+
+    .person{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#121212;
+    }
+
+    .person img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* STACK CARD */
+
+    .stack{
+      padding:22px;
+    }
+
+    .stack small{
+      color:#6d6d6d;
+      font-size:12px;
+    }
+
+    .stack h2{
+      margin-top:10px;
+      font-size:28px;
+    }
+
+    .tech-grid{
+      margin-top:28px;
+
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+
+      gap:12px;
+    }
+
+    .tech{
+      height:58px;
+      border-radius:14px;
+      background:#151515;
+      border:1px solid #252525;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-size:22px;
+    }
+
+    /* LAPTOP CARD */
+
+    .laptop{
+      grid-column:3 / 5;
+
+      background:#111;
+    }
+
+    .laptop img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* TOGGLE CARD */
+
+    .toggle{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .toggle-box{
+      width:90px;
+      height:44px;
+      border-radius:50px;
+      background:#151515;
+
+      position:relative;
+    }
+
+    .toggle-circle{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+
+      background:white;
+
+      position:absolute;
+      right:6px;
+      top:5px;
+    }
+
+    /* LEARNING CARD */
+
+    .learning{
+      grid-column:1 / 3;
+      padding:30px;
+    }
+
+    .learning h1{
+      font-size:38px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .learning p{
+      color:#7a7a7a;
+      line-height:1.8;
+      width:75%;
+    }
+
+    .shape{
+      position:absolute;
+      right:40px;
+      top:50%;
+      transform:translateY(-50%);
+
+      width:110px;
+      height:110px;
+
+      border:1px solid #252525;
+      border-radius:20px;
+    }
+
+    .shape::before{
+      content:"";
+
+      position:absolute;
+      width:50px;
+      height:50px;
+
+      border:1px solid #333;
+
+      left:30px;
+      top:30px;
+    }
+
+    /* CONTACT CARD */
+
+    .contact{
+      grid-column:3 / 5;
+      padding:30px;
+    }
+
+    .contact small{
+      color:#9b9b9b;
+    }
+
+    .contact h1{
+      margin-top:18px;
+      font-size:42px;
+    }
+
+    .contact p{
+      margin-top:18px;
+      color:#7a7a7a;
+      line-height:1.8;
+      width:80%;
+    }
+
+    .contact-btn{
+      position:absolute;
+      right:24px;
+      bottom:24px;
+
+      width:46px;
+      height:46px;
+      border-radius:50%;
+
+      background:#1a1a1a;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-size:20px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <!-- INTRO CARD -->
+
+    <div class="card intro">
+
+      <div class="profile">
+
+        <img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+        <div>
+          <h4>Hi, I'm Jane.</h4>
+          <p>Designer</p>
+        </div>
+
+      </div>
+
+      <h1>
+        Designing with purpose,
+        innovating with passion.
+      </h1>
+
+      <p class="intro-text">
+        I constantly explore new tools and techniques
+        to design impactful and user-friendly digital
+        solutions.
+      </p>
+
+    </div>
+
+    <!-- PHONE -->
+
+    <div class="card phone">
+      <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1000&auto=format&fit=crop">
+    </div>
+
+    <!-- TABLET -->
+
+    <div class="card tablet">
+      <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1000&auto=format&fit=crop">
+    </div>
+
+    <!-- SOCIAL -->
+
+    <div class="card social">
+
+      <div class="icons">
+
+        <div class="icon">f</div>
+        <div class="icon">x</div>
+        <div class="icon">◎</div>
+
+        <div class="icon">in</div>
+        <div class="icon">◌</div>
+        <div class="icon">Be</div>
+
+      </div>
+
+      <div class="resource-box">
+
+        <small>Resources</small>
+
+        <h3>
+          Resources to Speed
+          your workflow
+        </h3>
+
+        <div class="arrow">↗</div>
+
+      </div>
+
+    </div>
+
+    <!-- PERSON -->
+
+    <div class="card person">
+      <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+    </div>
+
+    <!-- STACK -->
+
+    <div class="card stack">
+
+      <small>Tech Arsenal</small>
+
+      <h2>Stack I Use</h2>
+
+      <div class="tech-grid">
+
+        <div class="tech">F</div>
+        <div class="tech">S</div>
+        <div class="tech">T</div>
+
+        <div class="tech">R</div>
+        <div class="tech">W</div>
+        <div class="tech">D</div>
+
+      </div>
+
+    </div>
+
+    <!-- LAPTOP -->
+
+    <div class="card laptop">
+
+      <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+    <!-- TOGGLE -->
+
+    <div class="card toggle">
+
+      <div class="toggle-box">
+        <div class="toggle-circle"></div>
+      </div>
+
+    </div>
+
+    <!-- LEARNING -->
+
+    <div class="card learning">
+
+      <h1>
+        Currently, I am learning
+        Framer.
+      </h1>
+
+      <p>
+        I am also sharpening my skills in web
+        design and constantly practicing to
+        refine my craft and create better
+        user experiences.
+      </p>
+
+      <div class="shape"></div>
+
+    </div>
+
+    <!-- CONTACT -->
+
+    <div class="card contact">
+
+      <small>Say hello 👋</small>
+
+      <h1>Let's Work Together</h1>
+
+      <p>
+        Let's create something unique together!
+        I'm excited to collaborate.
+      </p>
+
+      <div class="contact-btn">
+        ↗
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
